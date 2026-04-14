@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "pactum.fullname" . }}-config
+  labels:
+    {{- include "pactum.labels" . | nindent 4 }}
+data:
+  nats-url: {{ .Values.config.natsUrl | quote }}
+  keto-read-url: {{ .Values.config.ketoReadUrl | quote }}
+  otlp-endpoint: {{ .Values.config.otlpEndpoint | quote }}
